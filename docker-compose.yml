@@ -1,0 +1,11 @@
+services:
+  rng-ml-testing:
+    build: .
+    image: ml-random-number-generator-testing
+    container_name: ml-rng-testing
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1

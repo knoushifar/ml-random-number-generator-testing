@@ -71,6 +71,9 @@ ml-random-number-generator-testing/
 │── README.md
 │── requirements.txt
 │── .gitignore
+│── .dockerignore
+│── Dockerfile
+│── docker-compose.yml
 │── LICENSE
 │
 ├── notebooks/
@@ -88,7 +91,7 @@ ml-random-number-generator-testing/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ml-random-number-generator-testing.git
+git clone https://github.com/knoushifar/ml-random-number-generator-testing.git
 cd ml-random-number-generator-testing
 ```
 
@@ -112,6 +115,50 @@ Then open:
 
 * `lcg_prediction.ipynb`
 * `xorshift128_prediction.ipynb`
+
+
+---
+
+##  Docker Usage
+
+This project can also be run inside Docker, which makes the environment easier to reproduce without installing TensorFlow, PyTorch, or Jupyter directly on your laptop.
+
+### Build the Docker image
+
+```bash
+docker build -t ml-rng-testing .
+```
+
+### Run JupyterLab with Docker
+
+```bash
+docker run --rm -p 8888:8888 -v "$(pwd):/app" ml-rng-testing
+```
+
+Then open this address in your browser:
+
+```text
+http://localhost:8888
+```
+
+Open one of the notebooks:
+
+* `notebooks/lcg_prediction.ipynb`
+* `notebooks/xorshift128_prediction.ipynb`
+
+### Run with Docker Compose
+
+```bash
+docker compose up --build
+```
+
+Then open:
+
+```text
+http://localhost:8888
+```
+
+To stop the container, press `Control + C` in the Terminal.
 
 ---
 
